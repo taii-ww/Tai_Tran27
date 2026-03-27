@@ -1,0 +1,15 @@
+D:\LTTQ(VB.NET)\TH-LTTQ3\bin\Debug\TH-LTTQ3.exe.config
+D:\LTTQ(VB.NET)\TH-LTTQ3\bin\Debug\TH-LTTQ3.exe
+D:\LTTQ(VB.NET)\TH-LTTQ3\bin\Debug\TH-LTTQ3.pdb
+D:\LTTQ(VB.NET)\TH-LTTQ3\bin\Debug\TH-LTTQ3.xml
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH-LTTQ3.vbproj.AssemblyReference.cache
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH_LTTQ3.Form1.resources
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH_LTTQ3.Resources.resources
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH-LTTQ3.vbproj.GenerateResource.cache
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH-LTTQ3.vbproj.CoreCompileInputs.cache
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH-LTTQ3.exe
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH-LTTQ3.xml
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH-LTTQ3.pdb
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH_LTTQ3.Form2.resources
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH_LTTQ3.Form3.resources
+D:\LTTQ(VB.NET)\TH-LTTQ3\obj\Debug\TH_LTTQ3.Form4.resources
