@@ -1,0 +1,13 @@
+D:\LTTQ(VB.NET)\TH-LTTQ5\bin\Debug\TH-LTTQ5.exe.config
+D:\LTTQ(VB.NET)\TH-LTTQ5\bin\Debug\TH-LTTQ5.exe
+D:\LTTQ(VB.NET)\TH-LTTQ5\bin\Debug\TH-LTTQ5.pdb
+D:\LTTQ(VB.NET)\TH-LTTQ5\bin\Debug\TH-LTTQ5.xml
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH-LTTQ5.vbproj.AssemblyReference.cache
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH_LTTQ5.Form1.resources
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH_LTTQ5.FrmBaiTap.resources
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH_LTTQ5.Resources.resources
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH-LTTQ5.vbproj.GenerateResource.cache
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH-LTTQ5.vbproj.CoreCompileInputs.cache
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH-LTTQ5.exe
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH-LTTQ5.xml
+D:\LTTQ(VB.NET)\TH-LTTQ5\obj\Debug\TH-LTTQ5.pdb
