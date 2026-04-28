@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/job/management/JobManagement.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/Connection/DatabaseConnection.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/entity/User.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/entity/UserType.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/entity/JobSeekerProfile.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/entity/RecruiterProfile.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/entity/JobPostActivity.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/entity/Skills.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/schema/SQLQueries.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/data_access/UserDAO.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/data_access/ProfileDAO.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/data_access/JobDAO.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/business_logic/UserService.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/business_logic/ProfileService.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/business_logic/JobService.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/process_data/DashboardProcessor.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/process_data/DataFilter.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/UIConstants.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/RoundedButton.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/StatCard.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/TableRenderer.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/utils/DialogUtils.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/LoginFrame.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/MainFrame.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/DashboardPanel.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/UserListPanel.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/UserFormDialog.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/ProfilePanel.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/JobSeekerProfilePanel.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/SeekerDetailDialog.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/RecruiterProfilePanel.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/RecruiterDetailDialog.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/JobListPanel.java</file>
+            <file>file:/D:/LTJAVA-NANGCAO/tomcat/Job-Management/src/gui/JobDetailDialog.java</file>
+        </group>
+    </open-files>
+</project-private>
