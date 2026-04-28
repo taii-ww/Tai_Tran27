@@ -1,0 +1,176 @@
+-- ================================================
+-- Job Portal - SQL Server Script (camelCase columns)
+-- ================================================
+
+USE master;
+GO
+
+IF EXISTS (SELECT name FROM sys.databases WHERE name = 'jobportal2')
+    DROP DATABASE jobportal2;
+GO
+CREATE DATABASE jobportal2
+    COLLATE Vietnamese_CI_AS;
+GO
+USE jobportal2;
+GO
+IF NOT EXISTS (SELECT name FROM sys.server_principals WHERE name = 'jobportal2')
+    CREATE LOGIN jobportal2 WITH PASSWORD = 'jobportal123@', CHECK_POLICY = OFF;
+GO
+CREATE USER jobportal2 FOR LOGIN jobportal2;
+GO
+ALTER ROLE db_owner ADD MEMBER jobportal2;
+GO
+
+-- ================================================
+-- TẠO BẢNG
+-- ================================================
+
+CREATE TABLE users_type (
+    userTypeId INT IDENTITY(1,1) PRIMARY KEY,
+    userTypeName NVARCHAR(255) NULL
+);
+
+CREATE TABLE users (
+    userId INT IDENTITY(1,1) PRIMARY KEY,
+    email NVARCHAR(255) NULL,
+    isActive BIT NULL,
+    password NVARCHAR(255) NULL,
+    registrationDate DATETIME2(6) NULL,
+    userTypeId INT NULL,
+    CONSTRAINT UQ_users_email UNIQUE (email),
+    CONSTRAINT FK_users_usertype FOREIGN KEY (userTypeId) REFERENCES users_type(userTypeId)
+);
+
+CREATE TABLE job_company (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    logo NVARCHAR(255) NULL,
+    name NVARCHAR(255) NULL
+);
+
+CREATE TABLE job_location (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    city NVARCHAR(255) NULL,
+    country NVARCHAR(255) NULL,
+    state NVARCHAR(255) NULL
+);
+
+CREATE TABLE job_seeker_profile (
+    userAccountId INT PRIMARY KEY,
+    city NVARCHAR(255) NULL,
+    country NVARCHAR(255) NULL,
+    employmentType NVARCHAR(255) NULL,
+    firstName NVARCHAR(255) NULL,
+    lastName NVARCHAR(255) NULL,
+    profilePhoto NVARCHAR(255) NULL,
+    resume NVARCHAR(255) NULL,
+    state NVARCHAR(255) NULL,
+    workAuthorization NVARCHAR(255) NULL,
+    CONSTRAINT FK_seekerprofile_users FOREIGN KEY (userAccountId) REFERENCES users(userId)
+);
+
+CREATE TABLE recruiter_profile (
+    userAccountId INT PRIMARY KEY,
+    city NVARCHAR(255) NULL,
+    company NVARCHAR(255) NULL,
+    country NVARCHAR(255) NULL,
+    firstName NVARCHAR(255) NULL,
+    lastName NVARCHAR(255) NULL,
+    profilePhoto NVARCHAR(64) NULL,
+    state NVARCHAR(255) NULL,
+    CONSTRAINT FK_recruiterprofile_users FOREIGN KEY (userAccountId) REFERENCES users(userId)
+);
+
+CREATE TABLE job_post_activity (
+    jobPostId INT IDENTITY(1,1) PRIMARY KEY,
+    descriptionOfJob NVARCHAR(MAX) NULL,
+    jobTitle NVARCHAR(255) NULL,
+    jobType NVARCHAR(255) NULL,
+    postedDate DATETIME2(6) NULL,
+    remote NVARCHAR(255) NULL,
+    salary NVARCHAR(255) NULL,
+    jobCompanyId INT NULL,
+    jobLocationId INT NULL,
+    postedById INT NULL,
+    isActive BIT NULL DEFAULT 1,
+    CONSTRAINT FK_jobpost_company FOREIGN KEY (jobCompanyId) REFERENCES job_company(id),
+    CONSTRAINT FK_jobpost_location FOREIGN KEY (jobLocationId) REFERENCES job_location(id),
+    CONSTRAINT FK_jobpost_users FOREIGN KEY (postedById) REFERENCES users(userId)
+);
+
+CREATE TABLE job_seeker_save (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    job INT NULL,
+    userId INT NULL,
+    CONSTRAINT UQ_seekersave UNIQUE (userId, job),
+    CONSTRAINT FK_seekersave_job FOREIGN KEY (job) REFERENCES job_post_activity(jobPostId),
+    CONSTRAINT FK_seekersave_seeker FOREIGN KEY (userId) REFERENCES job_seeker_profile(userAccountId)
+);
+
+CREATE TABLE job_seeker_apply (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    applyDate DATETIME2(6) NULL,
+    coverLetter NVARCHAR(255) NULL,
+    job INT NULL,
+    userId INT NULL,
+    CONSTRAINT UQ_seekerapply UNIQUE (userId, job),
+    CONSTRAINT FK_seekerapply_job FOREIGN KEY (job) REFERENCES job_post_activity(jobPostId),
+    CONSTRAINT FK_seekerapply_seeker FOREIGN KEY (userId) REFERENCES job_seeker_profile(userAccountId)
+);
+
+CREATE TABLE skills (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    experienceLevel NVARCHAR(255) NULL,
+    name NVARCHAR(255) NULL,
+    yearsOfExperience NVARCHAR(255) NULL,
+    jobSeekerProfile INT NULL,
+    CONSTRAINT FK_skills_seeker FOREIGN KEY (jobSeekerProfile) REFERENCES job_seeker_profile(userAccountId)
+);
+
+GO
+
+-- ================================================
+-- DỮ LIỆU MẪU
+-- ================================================
+
+INSERT INTO users_type (userTypeName) VALUES (N'Recruiter');
+INSERT INTO users_type (userTypeName) VALUES (N'Job Seeker');
+
+INSERT INTO users (email, isActive, password, registrationDate, userTypeId) VALUES
+(N'tuyendung@vieclamvn.com', 1, '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE.B6uAgkT8oFQ2JG', GETDATE(), 1),
+(N'nguyenvana@gmail.com',    1, '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE.B6uAgkT8oFQ2JG', GETDATE(), 2),
+(N'tranthib@gmail.com',      1, '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE.B6uAgkT8oFQ2JG', GETDATE(), 2);
+(N'bobo123@gmail.com',      1, '$2a$10$7UkjmqzMKbH6sLel52dTXO3SHLzBQeedvDZjBe4gnNUwzJUn/kNIO', GETDATE(), 2);
+
+INSERT INTO job_company (logo, name) VALUES
+(N'fpt-logo.png',      N'Công ty FPT Software'),
+(N'vng-logo.png',      N'Công ty VNG Corporation'),
+(N'vingroup-logo.png', N'Tập đoàn Vingroup');
+
+INSERT INTO job_location (city, country, state) VALUES
+(N'Hồ Chí Minh', N'Việt Nam', N'Miền Nam'),
+(N'Hà Nội',      N'Việt Nam', N'Miền Bắc'),
+(N'Đà Nẵng',     N'Việt Nam', N'Miền Trung');
+
+INSERT INTO recruiter_profile (userAccountId, city, company, country, firstName, lastName, profilePhoto, state) VALUES
+(1, N'Hồ Chí Minh', N'FPT Software', N'Việt Nam', N'Minh', N'Trần', NULL, N'Miền Nam');
+
+INSERT INTO job_seeker_profile (userAccountId, city, country, employmentType, firstName, lastName, profilePhoto, resume, state, workAuthorization) VALUES
+(2, N'Hà Nội',  N'Việt Nam', N'Toàn thời gian', N'Văn An',   N'Nguyễn', NULL, NULL, N'Miền Bắc',   N'Công dân Việt Nam'),
+(3, N'Đà Nẵng', N'Việt Nam', N'Bán thời gian',  N'Thị Bình', N'Trần',   NULL, NULL, N'Miền Trung', N'Công dân Việt Nam');
+
+INSERT INTO job_post_activity (descriptionOfJob, jobTitle, jobType, postedDate, remote, salary, jobCompanyId, jobLocationId, postedById) VALUES
+(N'Tuyển lập trình viên Java có kinh nghiệm Spring Boot, JPA, REST API.', N'Lập trình viên Java',    N'Toàn thời gian', GETDATE(), N'Không', N'15.000.000 - 25.000.000 VNĐ', 1, 1, 1),
+(N'Tuyển kỹ sư Frontend ReactJS, có kinh nghiệm TypeScript, Redux.',      N'Kỹ sư Frontend ReactJS', N'Toàn thời gian', GETDATE(), N'Có',    N'18.000.000 - 30.000.000 VNĐ', 2, 2, 1),
+(N'Tuyển thực tập sinh lập trình Python, phân tích dữ liệu.',             N'Thực tập sinh Python',   N'Thực tập',       GETDATE(), N'Có',    N'3.000.000 - 5.000.000 VNĐ',   3, 3, 1);
+
+INSERT INTO skills (experienceLevel, name, yearsOfExperience, jobSeekerProfile) VALUES
+(N'Trung cấp', N'Java',       N'2 năm', 2),
+(N'Cơ bản',    N'SQL Server', N'1 năm', 2),
+(N'Cơ bản',    N'HTML/CSS',   N'1 năm', 3),
+(N'Cơ bản',    N'JavaScript', N'1 năm', 3);
+
+GO
+
+PRINT N'✅ Tạo database jobportal thành công!';
+PRINT N'✅ Tài khoản đăng nhập: tuyendung@vieclamvn.com / Admin@123';
+PRINT N'✅ Người tìm việc: nguyenvana@gmail.com / Admin@123';
